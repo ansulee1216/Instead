@@ -1,0 +1,37 @@
+from t import *
+async def onboard(r,quit=False):
+    g=r.g
+    await r.link('Start my first week'); await g.locator('input[type=checkbox]').check(); await r.link('Continue with Apple')
+    await g.get_by_role('link',name='Quit' if quit else 'Cut back').click(); await g.wait_for_timeout(600)
+    if not quit: await r.link('Continue')
+    await r.link('Next'); await r.link('Skip'); await r.link('Turn on reminders')
+    while await g.get_by_role('button',name='Next day').count(): await r.tap('Next day',ms=250)
+    if await g.get_by_role('button',name='Finish').count(): await r.tap('Finish'); await r.link('Start today')
+async def main():
+  async with async_playwright() as p:
+    b,g=await new(p); r=Run(g); await onboard(r); await r.snap(800)
+    await r.tap('Skip ahead'); await r.tap('The end of a good week'); await r.snap(1200); print(1,await r.h())
+    await r.tap('Donate now',ms=300); await r.snap(9000); print(2,await r.h())
+    await r.tap('Continue'); await r.snap(1200); print(3,await r.h()); await r.link('Get help'); await r.link('Back'); print('3b',await r.h())
+    await r.tap('Skip ahead'); await r.tap('Tomorrow'); await r.link('No drinks today',ms=2500); await r.snap(300); print(4,await r.h())
+    await r.tap('Skip ahead'); await r.tap('Miss three days, then catch up'); await g.get_by_role('link',name='How did today go').click(); await r.snap(900); print(5,await r.h())
+    await r.tap('More'); await r.tap('Next day'); await r.tap('Next day'); await r.tap('Finish'); await r.snap(1500); print(6,await r.h()); await r.tap('Done'); print(7,await r.h())
+    await r.tap('You'); await g.get_by_role('link',name='Goal').click(); await g.wait_for_timeout(600); await r.snap(300); await g.get_by_role('link',name='Cut back').click(); await g.wait_for_timeout(600); await r.tap('Less'); await r.link('Save',ms=300); await r.snap(400); print(8,await r.h())
+    await r.tap('Today'); await r.tap('Skip ahead'); await r.tap('Week five, after four good weeks'); await g.get_by_role('link',name='How did today go').click(); await r.snap(900); print(9,await r.h())
+    await g.locator('#stage .screen:not(.out)').get_by_role('button').filter(has_text='Impact').first.click(); await r.tap('Continue with Impact',ms=300); await r.snap(800); print(10,await r.h())
+    await r.tap('Skip ahead'); await r.tap('The end of a good week'); await r.tap('Donate now',ms=9000); await r.snap(300); print(11,await r.h())
+    await r.link('See my orb'); await r.snap(1200); await r.link('Back'); print('11b',await r.h())
+    await r.tap('Continue')
+    await r.tap('Progress'); await r.snap(900); await r.link('See all'); await r.snap(900); await r.link('Back')
+    await g.get_by_role('link',name='Water being donated').click(); await r.snap(3000); print(12,await r.h()); await r.link('Back')
+    await r.tap('You'); await r.snap(500); await g.get_by_role('link',name='Plan').first.click(); await r.snap(900); print(13,await r.h()); await r.link('Back')
+    await g.reload(); await g.wait_for_timeout(1500); print('reload',await r.h())
+    await r.tap('You'); await g.get_by_role('link',name='Sign out').click(); await g.wait_for_timeout(900); print(14,await r.h()); await r.link('Start my first week'); await r.link('Continue with Apple'); print(15,await r.h())
+    await r.tap('You'); await g.get_by_role('link',name='Delete account').click(); await g.wait_for_timeout(700); bx=await g.get_by_role('button',name='Hold to delete').bounding_box(); await g.mouse.move(bx['x']+50,bx['y']+20); await g.mouse.down(); await g.wait_for_timeout(5000); await r.snap(0); await g.mouse.up(); print(16,await r.h()); await r.link('Done'); print(17,await r.h())
+    await onboard(r,True); await r.snap(900); print('quit',await r.h()); await r.tap('I had a drink',ms=1200); await r.snap(300); print(18,await r.h())
+    sheet(r.fr,'s2.png'); await b.close()
+    # a Monday start, and the frame on a computer
+    b,g=await new(p,720,900,'2026-12-28T20:00:00+09:00'); r=Run(g); await r.snap(500); await onboard(r); await r.snap(1200); print('monday',await r.h()); await b.close()
+    f=r.fr; b,g=await new(p,1280,800); r=Run(g); await r.snap(500); sheet([x.resize((720,900)) if x.width==720 else x.crop((320,0,960,800)).resize((720,900)) for x in f+r.fr],'s3.png',3,500); await b.close()
+async def B(g,n): return await g.locator('#stage .screen:not(.out)').get_by_role('button',name=n,exact=True).count()
+if __name__=="__main__": asyncio.run(main())

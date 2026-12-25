@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cut back</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+button{font:inherit;letter-spacing:inherit;cursor:pointer}
+a,button{color:#0a4fe0;text-decoration:none;transition:transform .5s cubic-bezier(.3,1.9,.4,1)}a:hover{color:#0a4fe0}a:active,button:active{transform:scale(1.03,.94)}
+div{scrollbar-width:none}div::-webkit-scrollbar{display:none}
+div{scrollbar-width:none}div::-webkit-scrollbar{display:none}
+@keyframes popA{0%{transform:scale(.93)}50%{transform:scale(1.035)}100%{transform:scale(1)}}@keyframes popB{0%{transform:scale(.93)}50%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes upA{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@keyframes upB{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.gl{position:relative;isolation:isolate}.gl::before{content:"";position:absolute;z-index:-1;left:8px;right:8px;top:3px;height:44%;border-radius:999px;pointer-events:none}
+.gb{text-shadow:0 1px 1px rgba(4,30,120,.45)}.gb::before{background:linear-gradient(rgba(255,255,255,.54),rgba(255,255,255,.13))}
+.gq::before{background:linear-gradient(#ffffff,rgba(255,255,255,.62))}.gk::before{background:linear-gradient(rgba(255,255,255,.36),rgba(255,255,255,.07))}
+.gc::before{left:9px;right:9px;top:4px;height:30px;border-radius:28px 28px 16px 16px}.gr::before{left:9px;right:9px;top:3px;height:42%;border-radius:50%}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+@media (prefers-reduced-motion:reduce){a,button{transition:none}a:active,button:active{transform:none}}
+</style>
+</helmet>
+<div style="width: 414px; height: 868px; box-sizing: border-box; padding: 12px; background: #0d1322; border-radius: 62px; font-family: -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif; letter-spacing: -0.01em; color: #141b2b">
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; border-radius: 50px; background: #ffffff">
+<div style="position: absolute; z-index: 5; left: 0; top: 0; width: 390px; box-sizing: border-box; padding: 17px 34px 0 42px; display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; color: #141b2b"><span>9:41</span><svg aria-hidden="true" width="27" height="13" style="margin-top: 4px"><rect x=".5" y=".5" width="22" height="12" rx="4" fill="none" stroke="currentColor" opacity=".5"></rect><rect x="2" y="2" width="19" height="9" rx="2.5" fill="currentColor"></rect><rect x="24" y="4.5" width="2" height="4" rx="1" fill="currentColor" opacity=".5"></rect></svg></div>
+<div style="position: absolute; z-index: 5; left: 137px; top: 12px; width: 116px; height: 33px; border-radius: 20px; background: #0d1322"></div>
+<div style="position: absolute; z-index: 4; left: 24px; right: 24px; top: 58px; height: 44px; display: flex; align-items: center; justify-content: space-between; color: #141b2b">
+<a href="Goal.dc.html" aria-label="Back" style="display: flex; align-items: center; width: 44px; height: 44px; color: #141b2b"><svg aria-hidden="true" width="11" height="19" viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2 2 9.5 9 17"></path></svg></a>
+<span style="display: flex; align-items: center; gap: 9px; font-size: 15px; color: #56607a">1 of 4<span style="position: relative; flex: none; display: block; width: 34px; height: 34px; "><img src="/_blob/a3ce27dc6f3b5561f5e47283a62ff90e" alt="" style="position: absolute; left: -6.8px; top: -6.8px; display: block; width: 47.6px; height: 47.6px"></span></span>
+</div>
+<div style="position: absolute; z-index: 2; left: 24px; right: 24px; top: 120px; display: flex; flex-direction: column; align-items: stretch; ">
+<h1 style="margin: 0; font-size: 40px; line-height: 1.05; font-weight: 600; letter-spacing: -0.045em; text-align: center; "><span style="display: block; white-space: nowrap">What feels</span><span style="display: block; white-space: nowrap">right for you?</span></h1><div role="group" aria-label="Weekly goal" style="display: flex; gap: 4px; margin-top: 28px; padding: 5px; border-radius: 999px; background: #eaf1fd"><button type="button" onClick="{{ less }}" aria-pressed="{{ lessOn }}" style="flex: 1 1 0; height: 48px; padding: 0; border: 0; border-radius: 999px; font-size: 17px; font-weight: 600; background: {{ lessBg }}; color: {{ lessC }}; box-shadow: {{ lessSh }}">Less</button><button type="button" onClick="{{ mod }}" aria-pressed="{{ modOn }}" style="flex: 1 1 0; height: 48px; padding: 0; border: 0; border-radius: 999px; font-size: 17px; font-weight: 600; background: {{ modBg }}; color: {{ modC }}; box-shadow: {{ modSh }}">Moderate</button><button type="button" onClick="{{ cus }}" aria-pressed="{{ cusOn }}" style="flex: 1 1 0; height: 48px; padding: 0; border: 0; border-radius: 999px; font-size: 17px; font-weight: 600; background: {{ cusBg }}; color: {{ cusC }}; box-shadow: {{ cusSh }}">Custom</button></div><div aria-hidden="true" style="margin-top: 26px; text-align: center; font-size: 104px; line-height: 124px; animation: {{ pop }} .55s cubic-bezier(.3,1.2,.4,1)">{{ face }}</div><div style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px"><button class="gl gq gr" type="button" onClick="{{ down }}" aria-label="Fewer drinks" style="display: grid; place-items: center; width: 60px; height: 60px; padding: 0 0 4px; border: 0; border-radius: 50%; font-size: 30px; line-height: 1; color: #141b2b; background: linear-gradient(#f3f6fb, #e9eef7 45%, #dde5f1 66%, #f4f8fe); box-shadow: inset 0 0 0 1px #8d9cb9, 0 1px 2px rgba(10,28,72,.22), 0 5px 12px rgba(10,28,72,.13); visibility: {{ vis }}; opacity: {{ op }}; transform: {{ sc }}; transition: opacity .25s, transform .35s cubic-bezier(.3,1.2,.4,1)">−</button><output aria-live="polite" style="width: 132px; text-align: center; font-size: 88px; line-height: 88px; font-weight: 600; letter-spacing: -0.055em; animation: {{ pop }} .45s cubic-bezier(.3,1.2,.4,1)">{{ n }}</output><button class="gl gq gr" type="button" onClick="{{ up }}" aria-label="More drinks" style="display: grid; place-items: center; width: 60px; height: 60px; padding: 0 0 4px; border: 0; border-radius: 50%; font-size: 30px; line-height: 1; color: #141b2b; background: linear-gradient(#f3f6fb, #e9eef7 45%, #dde5f1 66%, #f4f8fe); box-shadow: inset 0 0 0 1px #8d9cb9, 0 1px 2px rgba(10,28,72,.22), 0 5px 12px rgba(10,28,72,.13); visibility: {{ vis }}; opacity: {{ op }}; transform: {{ sc }}; transition: opacity .25s, transform .35s cubic-bezier(.3,1.2,.4,1)">+</button></div><p style="margin: 6px 0 0; text-align: center; font-size: 17px; color: #56607a">drinks a week</p><p style="margin: 20px 0 0; min-height: 78px; text-align: center; text-wrap: balance; font-size: 18px; line-height: 26px; color: #141b2b; animation: {{ rise }} .4s ease-out">{{ line }}</p><sc-if value="{{ high }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ open }}" style="align-self: center; height: 44px; padding: 0 10px; border: 0; background: none; font-size: 15px; color: #56607a; text-decoration: underline; text-underline-offset: 3px">Drink a lot every day? Read this first.</button></sc-if>
+</div>
+<div style="position: absolute; z-index: 3; left: 24px; right: 24px; bottom: 40px; display: flex; flex-direction: column; gap: 14px">
+<a class="gl gb" href="Spend.dc.html" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 58px; padding: 0 28px; border-radius: 999px; font-size: 18px; font-weight: 500; white-space: nowrap; color: #ffffff; background: linear-gradient(#2a74ff, #0b57f6 45%, #0a50ec 62%, #4d99ff); box-shadow: inset 0 0 0 1px #0a37b4, 0 1px 2px rgba(10,28,72,.22), 0 5px 12px rgba(10,28,72,.13)">Continue</a>
+</div>
+<sc-if value="{{ note }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; z-index: 6; inset: 0; background: rgba(8,24,72,.38)"></div><div role="dialog" aria-modal="true" aria-labelledby="nt" style="position: absolute; z-index: 7; left: 10px; right: 10px; bottom: 10px; box-sizing: border-box; padding: 34px 26px 26px; border-radius: 42px; background: #ffffff; animation: upA .35s ease-out"><h2 id="nt" style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.04em">Go easy on yourself.</h2><p style="margin: 14px 0 0; font-size: 17px; line-height: 1.5; color: #3d4760">If you drink a lot every day, talk to a doctor before you stop all at once. Your body may need time to adjust, and stopping suddenly can be dangerous.</p><p style="margin: 12px 0 26px; font-size: 17px; line-height: 1.5; color: #3d4760">They can help you do it safely, and they’ll be glad you asked.</p><button class="gl gb" type="button" onClick="{{ close }}" style="display: flex; width: 100%; align-items: center; justify-content: center; box-sizing: border-box; height: 58px; padding: 0 28px; border: 0; border-radius: 999px; font-size: 18px; font-weight: 500; white-space: nowrap; color: #ffffff; background: linear-gradient(#2a74ff, #0b57f6 45%, #0a50ec 62%, #4d99ff); box-shadow: inset 0 0 0 1px #0a37b4, 0 1px 2px rgba(10,28,72,.22), 0 5px 12px rgba(10,28,72,.13)">Got it</button><div style="height: 6px"></div><a href="Help.dc.html" style="display: flex; align-items: center; justify-content: center; height: 44px; font-size: 17px; color: #0a4fe0">Find help</a></div></sc-if></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":414,"height":868}}'>
+class Component extends DCLogic {
+state = { mode: 'mod', n: 7, k: 0, note: false };
+set(n, mode) { this.setState({ n, mode, k: this.state.k + 1 }); }
+renderVals() {
+const s = this.state, m = s.mode, n = s.n, i = n < 5 ? 0 : n < 10 ? 1 : n < 15 ? 2 : 3;
+const on = (k) => ({ [k + 'On']: m === k, [k + 'Bg']: m === k ? '#ffffff' : 'transparent', [k + 'C']: m === k ? '#0a4fe0' : '#4a5570', [k + 'Sh']: m === k ? '0 3px 10px rgba(20,70,170,.16)' : 'none' });
+return {
+...on('less'), ...on('mod'), ...on('cus'), n,
+less: () => this.set(4, 'less'), mod: () => this.set(7, 'mod'), cus: () => this.set(n, 'cus'),
+down: () => { if (n > 1) this.set(n - 1, 'cus'); }, up: () => { if (n < 40) this.set(n + 1, 'cus'); },
+face: ['😌', '😊', '😄', '😮'][i],
+line: ['Nice and light. Easy does it.', 'Moderate drinking, like a night out with friends.', 'Up for a proper long night with your buds? Or a few moderate drinks throughout the week?', 'Whoa, getting a little high up with the drinks? We could try cutting back over time!'][i],
+pop: s.k % 2 ? 'popA' : 'popB', rise: i % 2 ? 'upA' : 'upB',
+vis: m === 'cus' ? 'visible' : 'hidden', op: m === 'cus' ? 1 : 0, sc: m === 'cus' ? 'scale(1)' : 'scale(.9)',
+high: n > 14, note: s.note, open: () => this.setState({ note: true }), close: () => this.setState({ note: false }),
+};
+}
+}
+</script>
+</body>
+</html>

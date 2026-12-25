@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Refill</title>
+<meta name="claude:search" content="A drink-less tracker that unlocks clean water. Pick an alcohol goal, check in once a day, and each successful week adds about 55 liters to a shared total. White page with a big headline and slow blue water along the bottom. Also known as a sobriety tracker, dry January app or habit tracker for alcohol.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d1d1f;--soft:#626268;--line:#dcdce1;--blue:#0a5cff;--pale:#e8f2ff;--fog:#f5f5f7}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,52px)}h3{font-size:21px;letter-spacing:-.02em;line-height:1.25}
+a{color:var(--blue)}button,input{font:inherit;letter-spacing:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #7fb4ff;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding-inline:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;border:0;border-radius:999px;background:var(--blue);color:#fff;font-size:18px;font-weight:500;text-decoration:none}
+.btn:hover{background:#084ddb}.btn.quiet{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #c9c9d0}.btn.quiet:hover{background:var(--fog)}
+.btn[aria-pressed=true],.btn.quiet[aria-pressed=true]:hover{background:var(--pale);color:#0846c4;box-shadow:inset 0 0 0 2px var(--blue)}.btn:disabled{opacity:.45;cursor:default}
+.link{border:0;background:none;padding:11px 0;min-height:44px;color:var(--blue);text-align:start}.link:hover{text-decoration:underline}
+.soft{color:var(--soft)}.small{font-size:15px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}nav a{color:var(--ink);text-decoration:none;padding:10px 0;font-size:16px}nav .logo{font-size:19px;font-weight:600;letter-spacing:-.02em}
+@keyframes drift{to{transform:translateX(-50%)}}.drift{display:block;flex:none;width:200%;animation:drift 20.95s linear infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<main id="v-home">
+<style>
+.hero{min-height:max(100%,640px);display:flex;flex-direction:column;overflow:hidden}#v-home{height:100%}
+.hero>div.top{padding:clamp(44px,6.4vw,84px) 24px 48px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.hero h1{font-size:clamp(42px,7.4vw,94px);line-height:1.04;letter-spacing:-.045em}.hero h1>span{display:block}
+.beer{display:inline-block;padding:0 .05em .14em;margin:0 -.095em -.14em -.05em;background:linear-gradient(100deg,#d08a00,#b86200 50%,#7d3800);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .top p{margin-top:26px;max-width:640px;text-wrap:balance;font-size:clamp(19px,2vw,24px);line-height:1.4;color:var(--soft)}.hero .btn{margin-top:34px}
+.sea{flex:1 0 auto;min-height:calc(220px + 110px*var(--f,0));display:flex;flex-direction:column;transition:min-height 1.2s}
+.sea svg{height:70px;margin-bottom:-6px}
+.sea>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:24px 24px 22px;text-align:center;color:#fff;background:linear-gradient(#5aa9ff,#2f80ff 38%,#0a5cff 72%,#0a55ee)}
+.sea p{font-size:21px;font-weight:500;letter-spacing:-.015em}.sea a{color:#fff;font-size:15px;padding:11px 0}
+</style>
+<div class="hero" id="home">
+  <nav class="wrap" aria-label="Main"><a class="logo" href="#home">Refill</a><a id="nav-right" href="#how-it-works">How it works</a></nav>
+  <div class="top">
+    <h1><span>Skip the <span class="beer">beer</span>.</span><span>Give clean water.</span></h1>
+    <p>Set a goal to drink less alcohol. Every week you hit it unlocks about 55 liters.</p>
+    <a class="btn" id="cta" href="#setup">Start my first week</a>
+  </div>
+  <div class="sea" id="sea">
+    <svg class="drift" viewBox="0 0 2560 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C213 8 427 8 640 34S1067 60 1280 34S1707 8 1920 34S2347 60 2560 34V70H0Z" fill="#5aa9ff"/></svg>
+    <div><p id="total">Every good week adds water</p><a href="#how-we-count">How we count</a></div>
+  </div>
+</div>
+
+<style>
+.band{padding-block:clamp(72px,10vw,128px)}.band.fog{background:var(--fog)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:48px 72px;align-items:center}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:24px}.steps p{color:var(--soft);margin-top:4px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(5px,1.4vw,10px)}
+.day{display:grid;gap:7px;justify-items:center;padding:0;border:0;background:none;font-size:14px;color:var(--soft)}
+.day i{display:grid;place-items:center;width:100%;height:clamp(46px,8vw,60px);border-radius:14px;font-style:normal;font-size:18px;font-weight:600;background:var(--fog);color:var(--soft);transition:background .3s}
+.day.good i{background:var(--blue);color:#fff}.day.drank i{background:#dcdce1;color:var(--ink)}.day.miss i{background:#fff;box-shadow:inset 0 0 0 1.5px #a9a9b2;color:var(--ink)}
+.day[aria-pressed=true] i{outline:2.5px solid var(--ink);outline-offset:3px}.day[aria-pressed=true]{color:var(--ink);font-weight:600}.day:disabled{cursor:default}
+.card{background:#fff;border-radius:28px;padding:clamp(22px,4vw,36px);box-shadow:0 1px 2px #0000000d,0 14px 44px #1b3a7014}
+</style>
+<section class="band" id="how-it-works"><div class="wrap split">
+  <div>
+    <h2>One tap a day.</h2>
+    <ol class="steps">
+      <li><h3>Pick your goal</h3><p>No alcohol at all, or a weekly limit you choose.</p></li>
+      <li><h3>Check in daily</h3><p>Say how it went. If you slip, nothing you've earned goes away.</p></li>
+      <li><h3>Finish the week</h3><p>Hit your goal in any of your first four weeks and you unlock water.</p></li>
+    </ol>
+    <button class="link" data-act="demo" style="margin-top:20px;font-weight:500">Try a demo week</button>
+  </div>
+  <div class="card" role="img" aria-label="Example week with five of seven days checked in">
+    <h3 style="margin-bottom:22px">Did you stay alcohol‑free today?</h3>
+    <div class="week" id="sample"></div>
+    <p class="soft small" style="margin-top:22px">Example week. Two days to 55 liters.</p>
+  </div>
+</div></section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px;margin-top:44px}
+.plan{background:#fff;border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:10px}.plan b{font-size:40px;font-weight:600;letter-spacing:-.04em;line-height:1.1}.plan b small{font-size:17px;font-weight:400;letter-spacing:-.01em;color:var(--soft)}
+.plan p{color:var(--soft);flex:1}.plan .btn,.plan .soon{margin-top:14px;align-self:flex-start}.soon{min-height:50px;display:flex;align-items:center;font-weight:500}
+.sums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px 40px;margin:44px 0 36px}.sums b{display:block;font-size:clamp(38px,5vw,56px);font-weight:600;letter-spacing:-.045em;line-height:1.1;color:var(--blue)}
+.notes{display:grid;gap:14px;max-width:680px;color:var(--soft)}
+footer{background:#0a55ee;color:#fff;padding-block:52px}footer a,footer .link{color:#fff}footer .row{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:20px}
+</style>
+<section class="band fog" id="plans"><div class="wrap">
+  <h2>Tracking is free.</h2>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><b>$0</b><p>Goals, daily check-ins, craving timer and history. Your first four weeks can unlock water.</p><a class="btn cta2" href="#setup">Start free</a></div>
+    <div class="plan"><h3>Plus</h3><b>$3 <small>a month</small></b><p>Reminders, patterns in when you drink, and weekly takeaways.</p><span class="soon">Coming soon</span></div>
+    <div class="plan"><h3>Impact</h3><b>$7 <small>a month</small></b><p>Everything in Plus, with impact reports and shared goals with friends.</p><span class="soon">Coming soon</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="how-we-count"><div class="wrap">
+  <h2>How we count.</h2>
+  <div class="sums">
+    <div><b>5 cents</b>pledged for each successful week</div>
+    <div><b>55 liters</b>what 5 cents helps fund, on average</div>
+    <div><b id="pledge-now">$0.00</b><span id="pledge-of">of the $50 pledge so far</span></div>
+  </div>
+  <div class="notes">
+    <p>The person who runs Refill pays the pledge. Each person's first four weeks can count, up to $50 in total. Weeks finished by January 31, 2027 are added up and donated to charity: water on February 1.</p>
+    <p>Liters are an estimate. They use charity: water's <a href="https://support.charitywater.org/hc/en-us/articles/207372136-How-much-clean-water-will-my-donation-provide-in-USD">published average</a> of 1,100 liters at a hand pump for every dollar. Refill isn't affiliated with charity: water.</p>
+    <p>Your goal, check-ins and reason are saved for you alone. Only your number of successful weeks, without your name, goes into the shared total.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <h3>If you drink heavily most days, talk to a doctor before you stop.</h3>
+  <p style="margin-top:10px;max-width:640px">Stopping suddenly can be dangerous. Refill is a tracker, not medical care or treatment.</p>
+  <div class="row"><button class="link" data-act="help">Get help</button><button class="link" data-act="demo">Try a demo week</button><a class="link" href="#home">Back to top</a></div>
+</div></footer>
+</main>
+
+<main id="v-setup" hidden>
+<style>
+.narrow{max-width:620px;padding-bottom:72px}.narrow h1{font-size:clamp(34px,6vw,52px);margin:clamp(24px,6vw,56px) 0 12px}
+fieldset{border:0;margin:30px 0 0;padding:0;display:grid;gap:12px}legend{padding:0;margin-bottom:12px;font-weight:600}
+.opt{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;padding:20px;border-radius:20px;box-shadow:inset 0 0 0 1.5px #c9c9d0;cursor:pointer}.opt:has(:checked){box-shadow:inset 0 0 0 2.5px var(--blue);background:var(--pale)}
+.opt input,.check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue)}.opt b{font-weight:600}.opt span{grid-column:2;color:var(--soft)}
+.step{display:flex;align-items:center;gap:16px}.step button{width:52px;height:52px;border-radius:50%;border:0;background:var(--fog);font-size:26px;line-height:1}.step button:hover{background:#e6e6eb}.step output{min-width:2ch;text-align:center;font-size:44px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.text{width:100%;min-height:54px;padding:12px 18px;border:1.5px solid #a9a9b2;border-radius:16px;background:#fff}
+.check{display:flex;gap:14px;margin-top:28px;min-height:44px;cursor:pointer}
+.warn{margin-top:28px;padding:20px 22px;border-radius:20px;background:var(--fog)}
+.err{color:#a3230f;font-weight:500;margin:16px 0;min-height:1.5em}
+</style>
+<div class="wrap narrow">
+  <nav aria-label="Main"><a class="logo" href="#home">Refill</a><a href="#home" id="setup-back">Cancel</a></nav>
+  <h1 id="setup-title">Pick your goal.</h1>
+  <p class="soft" id="setup-sub">You can change it later. Your week starts today.</p>
+  <form id="form">
+    <fieldset><legend class="soft">Each week, I want to</legend>
+      <label class="opt"><input type="radio" name="type" id="g-none" value="none" checked><b>Drink no alcohol</b><span>A good week is seven alcohol-free days.</span></label>
+      <label class="opt"><input type="radio" name="type" id="g-limit" value="limit"><b>Drink less</b><span>A good week stays at or under your limit.</span></label>
+    </fieldset>
+    <fieldset id="limit-box" hidden><legend>Most drinks in a week</legend>
+      <div class="step"><button type="button" data-act="limit-" aria-label="One fewer">−</button><output id="limit" aria-live="polite">4</output><button type="button" data-act="limit+" aria-label="One more">+</button></div>
+      <p class="soft small">One drink is about a 12 oz beer, a 5 oz glass of wine, or a 1.5 oz shot.</p>
+    </fieldset>
+    <fieldset><legend><label for="why">Why are you doing this? <span class="soft" style="font-weight:400">Optional</span></label></legend>
+      <input class="text" id="why" maxlength="120" autocomplete="off" placeholder="Better sleep, clearer mornings">
+      <p class="soft small">Only you see this. We show it back to you when a craving hits.</p>
+    </fieldset>
+    <label class="check" id="adult-row"><input type="checkbox" id="adult"><span>I'm 18 or older.</span></label>
+    <div class="warn"><h3>Do you drink heavily most days?</h3><p class="soft" style="margin-top:6px">Talk to a doctor before you stop. Shaking, sweating or feeling sick between drinks are signs of withdrawal, and it can be dangerous.</p><button type="button" class="link" data-act="help">Get help</button></div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" id="save-goal">Start my week</button>
+  </form>
+</div>
+</main>
+
+<main id="v-week" hidden>
+<style>
+#v-week{min-height:100%;background:var(--fog);padding-bottom:88px}
+.head{padding:clamp(20px,4vw,44px) 0 26px}.head h1{font-size:clamp(36px,6vw,58px)}.head p{margin-top:8px;color:var(--soft)}
+.board{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}@media(max-width:760px){.board{grid-template-columns:minmax(0,1fr)}}
+.ask h2{font-size:clamp(25px,3.4vw,32px);line-height:1.15;letter-spacing:-.03em}.ask .acts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}.ask .acts .btn{flex:1 1 150px}
+.ask .say{margin:20px 0 26px;min-height:1.5em}.ask .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;margin-top:18px}
+.pool{position:relative;overflow:hidden;min-height:340px;border-radius:28px;background:#d3e7ff;color:#07286f;padding:clamp(22px,4vw,32px)}
+.pool h2{position:relative;z-index:1;font-size:clamp(30px,4vw,38px)}.pool p{position:relative;z-index:1;margin-top:8px}
+.pool .lvl{position:absolute;inset:auto 0 0;height:calc(34px + 150px*var(--l,0));transition:height 1s cubic-bezier(.3,.8,.3,1)}.pool svg{height:26px;margin-bottom:-2px}.pool .lvl div{height:100%;background:linear-gradient(#5aa9ff,#0a5cff 80%)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:44px 0}.facts b{display:block;font-size:clamp(34px,6vw,52px);font-weight:600;letter-spacing:-.045em;line-height:1.1}.facts span{color:var(--soft);font-size:15px;line-height:1.3;display:block}
+.past{list-style:none;margin:18px 0 0;padding:0}.past li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px) minmax(0,120px);align-items:center;gap:14px;min-height:60px;border-top:1px solid var(--line)}
+.past .bars{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.past .bars i{height:22px;border-radius:5px;background:#e3e3e8}.past .bars .good{background:var(--blue)}.past .bars .drank{background:#a9a9b2}.past li>:last-child{text-align:end;justify-self:end}
+@media(max-width:480px){.past li{grid-template-columns:minmax(0,1fr) 100px minmax(0,88px);font-size:15px;gap:10px}}
+.manage{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:36px}
+</style>
+<div class="wrap">
+  <nav aria-label="Main"><a class="logo" href="#home">Refill</a><button class="link" data-act="help" style="color:var(--ink);font-size:16px">Get help</button></nav>
+  <div id="app"></div>
+</div>
+</main>
+
+<style>
+dialog{width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;border:0;border-radius:28px;padding:30px;color:var(--ink);box-shadow:0 30px 90px #0a1f5c40}dialog::backdrop{background:#0a1f5c66}
+dialog h2{font-size:30px}dialog p,dialog ul{margin-top:12px}dialog ul{padding-inline-start:20px}dialog .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+#clock{font-size:76px;font-weight:600;letter-spacing:-.05em;line-height:1;margin-top:22px;color:var(--blue);font-variant-numeric:tabular-nums}
+#why-back{padding:16px 18px;border-radius:16px;background:var(--pale);overflow-wrap:anywhere}
+#demo{position:fixed;z-index:5;inset:auto 0 0;background:var(--ink);color:#fff;padding:10px 0}#demo .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}#demo p{flex:1 1 170px;font-size:15px}#demo .link{color:#9cc8ff;font-weight:500}
+body.demo{padding-bottom:110px}
+</style>
+<dialog id="dlg-crave" aria-labelledby="crave-t">
+  <h2 id="crave-t">Give it ten minutes.</h2>
+  <p class="soft">Cravings often ease if you wait. You don't have to decide anything until the timer ends.</p>
+  <div id="clock" role="timer">10:00</div>
+  <p id="why-back" hidden></p>
+  <ul class="soft"><li>Drink a big glass of water</li><li>Go somewhere else, even another room</li><li>Text someone you trust</li></ul>
+  <div class="acts"><button class="btn" data-act="close">I'm okay now</button><button class="btn quiet" data-act="help">I need more help</button></div>
+</dialog>
+<dialog id="dlg-help" aria-labelledby="help-t">
+  <h2 id="help-t">Get help.</h2>
+  <p><b>Emergency:</b> call your local emergency number (911 in the US) for a seizure, confusion, or seeing or hearing things that aren't there after stopping or cutting back.</p>
+  <p><b>Before you stop:</b> see a doctor if you drink heavily most days, or feel shaky, sweaty or sick between drinks.</p>
+  <p><b>Talk to someone in the US:</b> SAMHSA National Helpline, <a href="tel:18006624357">1-800-662-4357</a>. Free, confidential, open 24/7.</p>
+  <p><b>In crisis:</b> call or text <a href="tel:988">988</a> in the US. It's open 24/7.</p>
+  <p class="soft">Outside the US, a local doctor can point you to services near you.</p>
+  <div class="acts"><button class="btn" data-act="close">Close</button></div>
+</dialog>
+<dialog id="dlg-del" aria-labelledby="del-t">
+  <h2 id="del-t">Delete everything?</h2>
+  <p class="soft">This removes your goal, every check-in and your weeks in the shared total. It can't be undone.</p>
+  <div class="acts"><button class="btn" data-act="delete-yes">Delete my data</button><button class="btn quiet" data-act="close">Keep it</button></div>
+</dialog>
+<div id="demo" hidden><div class="wrap"><p>Demo. Nothing is saved.</p><button class="link" data-act="next">Next day</button><button class="link" data-act="finish">Finish the week</button><button class="link" data-act="demo-end">Exit demo</button></div></div>
+
+<script>
+{
+const LITERS=55,CAP=1000,LAST='2027-01-31',KEY='refill-v1',DEMO_BASE=759;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=n=>n.toLocaleString('en-US'),plural=(n,w)=>n+' '+w+(n===1?'':'s');
+// Dates are local calendar days written YYYY-MM-DD
+const pad=n=>String(n).padStart(2,'0'),keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parts=k=>k.split('-').map(Number),dateOf=k=>{const[y,m,d]=parts(k);return new Date(y,m-1,d)};
+const add=(k,n)=>{const[y,m,d]=parts(k);return keyOf(new Date(y,m-1,d+n))};
+const diff=(a,b)=>{const u=k=>{const[y,m,d]=parts(k);return Date.UTC(y,m-1,d)};return Math.round((u(b)-u(a))/864e5)};
+const fmt=(k,o)=>dateOf(k).toLocaleDateString('en-US',o);
+
+let real=null,demo=null,mode='loading',total=null,sel=null,limit=4,note='';
+let stateRef=null,weekRef=null,lastN=null,dirty=false,busy=false,denied=false;
+const cur=()=>demo?demo.s:real,today=()=>demo?demo.date:keyOf(new Date());
+
+// ---- rules ----
+const goalAt=(s,w)=>s.goals.filter(g=>g.from<=w).at(-1)||s.goals[0];
+function weekOf(s,w){
+  const g=goalAt(s,w),d=[...Array(7)].map((_,i)=>{const k=add(s.start,w*7+i);return{k,n:s.days[k]}});
+  const log=d.filter(x=>x.n!=null),sum=log.reduce((a,x)=>a+x.n,0),over=g.type==='none'?sum>0:sum>g.limit;
+  return{w,g,d,log:log.length,sum,over,ok:log.length===7&&!over};
+}
+const nowW=s=>Math.max(0,Math.floor(diff(s.start,today())/7));
+const counts=(s,w)=>w<4&&(!!demo||add(s.start,w*7+6)<=LAST);
+const earned=s=>[0,1,2,3].filter(w=>counts(s,w)&&weekOf(s,w).ok).length;
+const weeksTotal=()=>demo?DEMO_BASE+earned(demo.s):mode==='cloud'?(total??0):real?earned(real):0;
+
+// ---- saving ----
+const local={get(){try{const s=JSON.parse(localStorage.getItem(KEY));return s?.start&&s.goals?s:null}catch{return null}},set(s){try{s?localStorage.setItem(KEY,JSON.stringify(s)):localStorage.removeItem(KEY);return true}catch{return false}}};
+const toDevice=()=>{mode='device';stateRef=null;note=local.set(real)?'Saved in this browser only.':"This browser won't save your check-ins. They'll be gone when you close the page."};
+async function flush(){
+  if(busy||!stateRef)return;busy=true;
+  while(dirty&&stateRef){
+    dirty=false;const s=JSON.parse(JSON.stringify(real));
+    try{
+      if(s){await stateRef.set(s);const n=earned(s);if(n!==lastN){await weekRef.set({n});lastN=n}}
+      else{await stateRef.delete();await weekRef.delete();lastN=null}
+      note='';local.set(null);
+    }catch(e){
+      if(e?.code==='invalid_argument'){denied=true;toDevice();break}
+      dirty=true;note="Not saved yet. We'll try again in a few seconds.";setTimeout(flush,5000+Math.random()*3000);break;
+    }
+  }
+  busy=false;render();
+}
+function save(){
+  if(!demo){if(mode==='cloud'){dirty=true;flush()}else if(mode==='device')toDevice()}
+  render();
+}
+async function connect(){
+  const dev=local.get();
+  const timer=setTimeout(()=>{if(mode==='loading'){real=dev;toDevice();render()}},10000);
+  const offline=()=>{clearTimeout(timer);if(mode!=='cloud'){real=real||dev;toDevice()}render()};
+  if(!window.claude?.use)return offline();
+  let db,id;
+  try{const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);db=d;id=await u?.id()}catch{}
+  if(!db)return offline();
+  db.collection('weeks').onSnapshot(q=>{total=Math.min(CAP,q.docs.reduce((a,x)=>a+Math.max(0,Math.min(4,Math.floor(+x.data()?.n)||0)),0));render()},()=>{});
+  if(!id)return offline();
+  const ref=db.doc('data/users/'+id+'/state');
+  ref.onSnapshot(s=>{
+    if(s.metadata.fromCache||s.metadata.hasPendingWrites||dirty||busy||denied)return;
+    clearTimeout(timer);
+    const saved=s.exists?JSON.parse(JSON.stringify(s.data())):null,first=mode!=='cloud';
+    mode='cloud';stateRef=ref;weekRef=db.doc('weeks/'+id);
+    const mine=first?(real||dev):null,size=x=>x?Object.keys(x.days).length+1:0;
+    if(mine&&size(mine)>size(saved)){real=mine;dirty=true;flush()}else{real=saved;note='';if(first)local.set(null)}
+    render();
+  },()=>{if(mode==='loading')offline()});
+}
+
+// ---- drawing ----
+const WAVE='<svg class="drift" viewBox="0 0 2560 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C213 8 427 8 640 34S1067 60 1280 34S1707 8 1920 34S2347 60 2560 34V70H0Z" fill="#5aa9ff"/></svg>';
+const TICK='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500l4 4 8-9"/></svg>';
+const cls=(g,x)=>x.n==null?(x.k<today()?'miss':''):g.type==='none'?(x.n?'drank':'good'):'good';
+const goalText=g=>g.type==='none'?'No alcohol':g.limit===0?'No drinks a week':'Up to '+plural(g.limit,'drink')+' a week';
+
+function drawHome(){
+  const n=weeksTotal(),l=n*LITERS,s=cur();
+  $('total').textContent=mode==='loading'&&!demo?'Every good week adds water':!n?'Be the first to unlock water':num(l)+' liters unlocked '+(demo||mode==='cloud'?'together':'by you')+(demo?' (sample)':'');
+  $('sea').style.setProperty('--f',Math.min(1,n/CAP));
+  $('pledge-now').textContent='$'+(Math.min(CAP,n)*.05).toFixed(2);
+  $('pledge-of').textContent='of the $50 pledge so far'+(demo?' (sample)':'');
+  $('nav-right').textContent=s?'My week':'How it works';$('nav-right').href=s?'#my-week':'#how-it-works';
+  $('cta').textContent=s?'Check in today':'Start my first week';$('cta').href=s?'#my-week':'#setup';
+  document.querySelectorAll('.cta2').forEach(a=>{a.textContent=s?'Open my week':'Start free';a.href=s?'#my-week':'#setup'});
+}
+function drawWeek(){
+  const s=cur(),box=$('app');
+  if(!s){box.innerHTML='<div class="head"><h1>'+(mode==='loading'?'One moment.':'No week yet.')+'</h1><p>'+(mode==='loading'?'Getting your check-ins.':'Pick a goal to begin.')+'</p></div>'+(mode==='loading'?'':'<a class="btn" href="#setup">Pick a goal</a>');return}
+  const t=today(),W=nowW(s);
+  if(!sel||sel>t||diff(s.start,sel)<(W-1)*7||sel<s.start)sel=t<s.start?s.start:t;
+  const vw=Math.floor(diff(s.start,sel)/7),v=weekOf(s,vw),c=weekOf(s,W),g=v.g,n=s.days[sel];
+  const when=sel===t?'today':sel===add(t,-1)?'yesterday':'on '+fmt(sel,{weekday:'long'});
+  const next=fmt(add(s.start,(W+1)*7),{weekday:'long'}),left=7-v.log;
+  let say='';
+  if(v.ok)say=counts(s,vw)?'You did it. That week unlocked about '+LITERS+' liters.':'You did it. A full week on goal.';
+  else if(v.over)say=vw===W?"Thanks for being honest. This week won't reach your goal, but nothing you've earned goes away. Your next week starts "+next+'.':'That week went over your goal. This one can still make it.';
+  else if(n!=null)say=n===0?'Nice work. '+(left?plural(left,'day')+' to go.':''):'Logged. '+(g.type==='limit'?plural(g.limit-v.sum,'drink')+' left this week.':'');
+  else if(g.type==='limit')say=v.sum+' of '+plural(g.limit,'drink')+' used this week.';
+  else say='A quick, honest answer is all it takes.';
+  const draft=sel===pick.k?pick.n:(n??0);
+  const ask=g.type==='none'
+    ?`<h2>Did you stay alcohol‑free ${when}?</h2><div class="acts"><button class="btn${n==null?'':' quiet'}" id="a-yes" data-act="log" data-n="0" aria-pressed="${n===0}">Yes, I did</button><button class="btn quiet" id="a-no" data-act="log" data-n="1" aria-pressed="${n>0}">I had a drink</button></div>`
+    :`<h2>How many drinks ${when==='today'?'so far today':when}?</h2><div class="acts" style="align-items:center"><div class="step"><button id="p-" data-act="pick-" aria-label="One fewer">−</button><output aria-live="polite">${draft}</output><button id="p+" data-act="pick+" aria-label="One more">+</button></div><button class="btn" id="a-save" data-act="log" data-n="${draft}" ${n===draft?'disabled':''}>${n==null?'Save':n===draft?'Saved':'Update'}</button></div>`;
+  const days=v.d.map(x=>{const f=x.k>t,k=cls(g,x);return `<button class="day ${k}" id="d-${x.k}" data-act="day" data-k="${x.k}" aria-pressed="${x.k===sel}" ${f?'disabled':''} aria-label="${fmt(x.k,{weekday:'long',month:'long',day:'numeric'})}, ${f?'not yet':x.n==null?'not checked in':x.n===0?'alcohol-free':plural(x.n,'drink')}"><i>${x.n==null?(k==='miss'?'+':''):x.n===0?TICK:g.type==='none'?'–':x.n}</i>${fmt(x.k,{weekday:'short'})}</button>`}).join('');
+  const e=earned(s),cl=7-c.log,water=counts(s,W);
+  const pool=c.ok?[water?LITERS+' liters unlocked.':'Week complete.','Your next week starts '+next+'.']
+    :c.over?['Fresh start '+next+'.',e?"The water you've unlocked stays yours.":'One week never decides the rest.']
+    :water?[cl===7?'Seven days to '+LITERS+' liters.':plural(cl,'day')+' to '+LITERS+' liters.','Water week '+(W+1)+' of 4']
+    :[plural(cl,'day')+' to go.',e?'Your water weeks are done. You unlocked about '+num(e*LITERS)+' liters, and tracking stays free.':'Water weeks are done. Tracking stays free.'];
+  const all=Object.values(s.days),past=[];
+  for(let w=W-1;w>=Math.max(0,W-26);w--)past.push(weekOf(s,w));
+  const good=past.filter(x=>x.ok).length+(c.ok?1:0);
+  box.innerHTML=`<div class="head"><h1>Day ${Math.min(7,Math.max(0,diff(s.start,t))%7+1)} of 7</h1><p>${esc(goalText(c.g))}, week ${W+1}</p></div>
+  <div class="board"><section class="card ask" aria-label="Check in">${ask}<p class="say soft" role="status">${say}</p><div class="week">${days}</div>
+  <div class="foot">${vw===W?'':'<button class="link" id="b-today" data-act="day" data-k="'+t+'">Back to this week</button>'}<button class="link" id="b-crave" data-act="crave">Having a craving?</button></div></section>
+  <section class="pool" aria-label="Your water" style="--l:0"><h2>${pool[0]}</h2><p>${pool[1]}</p><div class="lvl">${WAVE}<div></div></div></section></div>
+  <div class="facts"><div><b>${all.filter(x=>x===0).length}</b><span>alcohol-free days</span></div><div><b>${good}</b><span>successful weeks</span></div><div><b>${num(e*LITERS)}</b><span>liters unlocked</span></div></div>
+  ${past.length?`<h3>Past weeks</h3><ul class="past">${past.map(x=>`<li><span>${fmt(x.d[0].k,{month:'short',day:'numeric'})} to ${fmt(x.d[6].k,{month:'short',day:'numeric'})}</span><span class="bars" aria-hidden="true">${x.d.map(d=>`<i class="${d.n==null?'':cls(x.g,d)}"></i>`).join('')}</span>${!x.ok&&!x.over&&x.w===W-1?`<button class="link" id="fill" data-act="day" data-k="${x.d.find(d=>d.n==null).k}">Fill in ${7-x.log}</button>`:`<span>${x.ok?(counts(s,x.w)?LITERS+' liters':'On goal'):x.over?'Over goal':plural(7-x.log,'day')+' missing'}</span>`}</li>`).join('')}</ul>`:''}
+  <div class="manage"><a class="link" id="m-goal" href="#setup" style="text-decoration:none">Change my goal</a>${demo?'':'<button class="link" id="m-del" data-act="delete">Delete my data</button>'}</div>
+  <p class="soft small" role="status">${demo?'':esc(note)}</p>`;
+  const p=box.querySelector('.pool'),lv=c.log/7;p.style.setProperty('--l',level);requestAnimationFrame(()=>requestAnimationFrame(()=>p.style.setProperty('--l',lv)));level=lv;
+}
+let level=0,pick={k:null,n:0};
+function render(){
+  const f=document.activeElement?.id;
+  drawHome();if(!$('v-week').hidden)drawWeek();
+  $('demo').hidden=!demo;document.body.classList.toggle('demo',!!demo);
+  if(f&&document.activeElement?.id!==f)$(f)?.focus({preventScroll:true});
+}
+
+// ---- moving around ----
+function route(){
+  const h=location.hash.slice(1),v=h==='setup'?'v-setup':h==='my-week'?'v-week':'v-home',was=['v-home','v-setup','v-week'].find(x=>!$(x).hidden);
+  for(const x of['v-home','v-setup','v-week'])$(x).hidden=x!==v;
+  if(v==='v-setup'&&was!==v)openSetup();
+  render();
+  if(v==='v-home'&&h&&h!=='home')$(h)?.scrollIntoView();else if(v!==was||h==='home')scrollTo(0,0);
+}
+function openSetup(){
+  const s=cur(),g=s&&goalAt(s,nowW(s)),mid=s&&weekOf(s,nowW(s)).log>0;
+  $('setup-title').textContent=s?'Change your goal.':'Pick your goal.';
+  $('setup-sub').textContent=!s?'You can change it later. Your week starts today.':mid?"You've already checked in this week, so a new goal starts next week.":'Your new goal starts this week.';
+  $('setup-back').href=s?'#my-week':'#home';$('save-goal').textContent=s?'Save my goal':'Start my week';$('adult-row').hidden=!!s;$('err').textContent='';
+  if(g){$(g.type==='none'?'g-none':'g-limit').checked=true;limit=g.limit||4;$('why').value=s.why||''}
+  drawLimit();
+}
+function drawLimit(){$('limit').textContent=limit;$('limit-box').hidden=!$('g-limit').checked}
+$('form').addEventListener('change',()=>{drawLimit();$('err').textContent=''});
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();const s=cur();
+  if(!demo&&mode==='loading'){$('err').textContent='Still connecting. Try again in a moment.';return}
+  if(!s&&!$('adult').checked){$('err').textContent='Please confirm that you are 18 or older.';$('adult').focus();return}
+  const g={type:$('g-limit').checked?'limit':'none',limit:$('g-limit').checked?limit:0},why=$('why').value.trim();
+  if(s){const W=nowW(s),from=weekOf(s,W).log?W+1:W;s.goals=[...s.goals.filter(x=>x.from<from),{from,...g}];s.why=why}
+  else real={v:1,start:today(),goals:[{from:0,...g}],days:{},why};
+  sel=null;location.hash='my-week';save();
+});
+
+let ends=0,tick;
+const clock=()=>{const r=Math.max(0,Math.round((ends-Date.now())/1000));$('clock').textContent=r?Math.floor(r/60)+':'+pad(r%60):'Done';if(!r)clearInterval(tick)};
+$('dlg-crave').addEventListener('close',()=>clearInterval(tick));
+const act={
+  help(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('dlg-help').showModal()},
+  close(b){b.closest('dialog').close()},
+  crave(){const w=cur()?.why;$('why-back').hidden=!w;$('why-back').textContent=w?'You said: '+w:'';ends=Date.now()+6e5;clearInterval(tick);tick=setInterval(clock,500);clock();$('dlg-crave').showModal()},
+  'limit-'(){limit=Math.max(1,limit-1);drawLimit()},'limit+'(){limit=Math.min(21,limit+1);drawLimit()},
+  'pick-'(){step(-1)},'pick+'(){step(1)},
+  day(b){sel=b.dataset.k;pick={k:null,n:0};render()},
+  log(b){const s=cur();if(sel>today())return;s.days[sel]=+b.dataset.n;pick={k:null,n:0};save()},
+  delete(){$('dlg-del').showModal()},
+  'delete-yes'(b){b.closest('dialog').close();real=null;sel=null;if(mode==='cloud'){dirty=true;flush()}else local.set(null);note='';location.hash='home';render()},
+  demo(){const t=keyOf(new Date()),s=add(t,-4);demo={date:t,s:{v:1,start:s,goals:[{from:0,type:'none',limit:0}],days:Object.fromEntries([0,1,2,3].map(i=>[add(s,i),0])),why:'Better sleep, clearer mornings'}};sel=null;level=0;location.hash==='#my-week'?route():location.hash='my-week'},
+  next(){demo.date=add(demo.date,1);sel=null;location.hash==='#my-week'?render():location.hash='my-week'},
+  finish(){const s=demo.s,W=nowW(s);if(weekOf(s,W).log===7)demo.date=add(s.start,(W+1)*7);const w=nowW(s);weekOf(s,w).d.forEach(x=>{if(x.n==null)s.days[x.k]=0});demo.date=add(s.start,w*7+6);sel=null;location.hash==='#my-week'?render():location.hash='my-week'},
+  'demo-end'(){demo=null;sel=null;level=0;location.hash==='#home'?render():location.hash='home'}
+};
+function step(d){const n=cur().days[sel]??0,b=pick.k===sel?pick.n:n;pick={k:sel,n:Math.max(0,Math.min(30,b+d))};render()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act[b.dataset.act]?.(b)});
+addEventListener('hashchange',route);
+let shown=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!demo&&today()!==shown){shown=today();sel=null;render()}});
+
+$('sample').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>`<div class="day ${i<5?'good':''}"><i>${i<5?TICK:''}</i>${d}</div>`).join('');
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({demo,limit,type:$('g-limit').checked?'g-limit':'g-none',why:$('why').value,adult:$('adult').checked,setup:!$('v-setup').hidden}));
+const start=d=>{d=d||{};if(d.demo)demo=d.demo;route();if(d.setup){$(d.type).checked=true;limit=d.limit;$('why').value=d.why;$('adult').checked=d.adult;drawLimit()}connect()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>

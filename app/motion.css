@@ -1,0 +1,10 @@
+@keyframes inA{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+@keyframes inB{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+@keyframes popA{0%{transform:scale(.93)}50%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes popB{0%{transform:scale(.93)}50%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes upA{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes upB{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.gl{position:relative;isolation:isolate}.gl::before{content:"";position:absolute;z-index:-1;left:8px;right:8px;top:3px;height:44%;border-radius:999px;pointer-events:none}
+.gb{text-shadow:0 1px 1px rgba(4,30,120,.45)}.gb::before{background:linear-gradient(rgba(255,255,255,.54),rgba(255,255,255,.13))}
+.gq::before{background:linear-gradient(#ffffff,rgba(255,255,255,.62))}.gk::before{background:linear-gradient(rgba(255,255,255,.36),rgba(255,255,255,.07))}
+.gc::before{left:9px;right:9px;top:4px;height:30px;border-radius:28px 28px 16px 16px}.gr::before{left:9px;right:9px;top:3px;height:42%;border-radius:50%}

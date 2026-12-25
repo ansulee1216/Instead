@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Every week</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+button{font:inherit;letter-spacing:inherit;cursor:pointer}
+a,button{color:#0a4fe0;text-decoration:none;transition:transform .5s cubic-bezier(.3,1.9,.4,1)}a:hover{color:#0a4fe0}a:active,button:active{transform:scale(1.03,.94)}
+div{scrollbar-width:none}div::-webkit-scrollbar{display:none}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+@media (prefers-reduced-motion:reduce){a,button{transition:none}a:active,button:active{transform:none}}
+</style>
+</helmet>
+<div style="width: 414px; height: 868px; box-sizing: border-box; padding: 12px; background: #0d1322; border-radius: 62px; font-family: -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif; letter-spacing: -0.01em; color: #141b2b">
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; border-radius: 50px; background: #ffffff">
+<div style="position: absolute; z-index: 5; left: 0; top: 0; width: 390px; box-sizing: border-box; padding: 17px 34px 0 42px; display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; color: #141b2b"><span>9:41</span><svg aria-hidden="true" width="27" height="13" style="margin-top: 4px"><rect x=".5" y=".5" width="22" height="12" rx="4" fill="none" stroke="currentColor" opacity=".5"></rect><rect x="2" y="2" width="19" height="9" rx="2.5" fill="currentColor"></rect><rect x="24" y="4.5" width="2" height="4" rx="1" fill="currentColor" opacity=".5"></rect></svg></div>
+<div style="position: absolute; z-index: 5; left: 137px; top: 12px; width: 116px; height: 33px; border-radius: 20px; background: #0d1322"></div>
+<div style="position: absolute; z-index: 4; left: 24px; right: 24px; top: 58px; height: 44px; display: flex; align-items: center; justify-content: space-between; color: #141b2b">
+<a href="Progress.dc.html" aria-label="Back" style="display: flex; align-items: center; width: 44px; height: 44px; color: #141b2b"><svg aria-hidden="true" width="11" height="19" viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2 2 9.5 9 17"></path></svg></a>
+
+</div>
+<div style="position: absolute; z-index: 2; left: 0; right: 0; top: 104px; bottom: 0; overflow-y: auto; box-sizing: border-box; padding: 4px 24px 116px"><h1 style="margin: 0; font-size: 42px; line-height: 1.05; font-weight: 600; letter-spacing: -0.045em; text-align: left; ">{{ title }}</h1><p style="margin: 8px 0 0; font-size: 18px; line-height: 1.45; text-wrap: balance; color: #56607a; text-align: left">{{ good }}</p><sc-for list="{{ months }}" as="m"><h2 style="margin: 34px 0 14px; font-size: 19px; font-weight: 600; letter-spacing: -0.025em">{{ m.name }}</h2><div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 8px"><sc-for list="{{ m.weeks }}" as="w"><button type="button" onClick="{{ w.open }}" aria-label="{{ w.label }}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font-size: 14px; color: #56607a"><span style="position: relative; display: block; width: 58px; height: 58px"><img src="{{ w.src }}" alt="" loading="lazy" style="position: absolute; left: -11.6px; top: -11.6px; display: block; width: 81.2px; height: 81.2px"></span>{{ w.n }}</button></sc-for></div></sc-for></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":414,"height":868}}'>
+class Component extends DCLogic {
+
+}
+</script>
+</body>
+</html>

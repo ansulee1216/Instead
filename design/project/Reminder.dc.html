@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reminders</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+button{font:inherit;letter-spacing:inherit;cursor:pointer}
+a,button{color:#0a4fe0;text-decoration:none;transition:transform .5s cubic-bezier(.3,1.9,.4,1)}a:hover{color:#0a4fe0}a:active,button:active{transform:scale(1.03,.94)}
+div{scrollbar-width:none}div::-webkit-scrollbar{display:none}
+div{scrollbar-width:none}div::-webkit-scrollbar{display:none}
+.gl{position:relative;isolation:isolate}.gl::before{content:"";position:absolute;z-index:-1;left:8px;right:8px;top:3px;height:44%;border-radius:999px;pointer-events:none}
+.gb{text-shadow:0 1px 1px rgba(4,30,120,.45)}.gb::before{background:linear-gradient(rgba(255,255,255,.54),rgba(255,255,255,.13))}
+.gq::before{background:linear-gradient(#ffffff,rgba(255,255,255,.62))}.gk::before{background:linear-gradient(rgba(255,255,255,.36),rgba(255,255,255,.07))}
+.gc::before{left:9px;right:9px;top:4px;height:30px;border-radius:28px 28px 16px 16px}.gr::before{left:9px;right:9px;top:3px;height:42%;border-radius:50%}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+@media (prefers-reduced-motion:reduce){a,button{transition:none}a:active,button:active{transform:none}}
+</style>
+</helmet>
+<div style="width: 414px; height: 868px; box-sizing: border-box; padding: 12px; background: #0d1322; border-radius: 62px; font-family: -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif; letter-spacing: -0.01em; color: #141b2b">
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; border-radius: 50px; background: #ffffff">
+<div style="position: absolute; z-index: 5; left: 0; top: 0; width: 390px; box-sizing: border-box; padding: 17px 34px 0 42px; display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; color: #141b2b"><span>9:41</span><svg aria-hidden="true" width="27" height="13" style="margin-top: 4px"><rect x=".5" y=".5" width="22" height="12" rx="4" fill="none" stroke="currentColor" opacity=".5"></rect><rect x="2" y="2" width="19" height="9" rx="2.5" fill="currentColor"></rect><rect x="24" y="4.5" width="2" height="4" rx="1" fill="currentColor" opacity=".5"></rect></svg></div>
+<div style="position: absolute; z-index: 5; left: 137px; top: 12px; width: 116px; height: 33px; border-radius: 20px; background: #0d1322"></div>
+<div style="position: absolute; z-index: 4; left: 24px; right: 24px; top: 58px; height: 44px; display: flex; align-items: center; justify-content: space-between; color: #141b2b">
+<a href="Why.dc.html" aria-label="Back" style="display: flex; align-items: center; width: 44px; height: 44px; color: #141b2b"><svg aria-hidden="true" width="11" height="19" viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2 2 9.5 9 17"></path></svg></a>
+<span style="display: flex; align-items: center; gap: 9px; font-size: 15px; color: #56607a">4 of 4<span style="position: relative; flex: none; display: block; width: 34px; height: 34px; "><img src="/_blob/a45b18c5fe0372949f82d3ad363580a5" alt="" style="position: absolute; left: -6.8px; top: -6.8px; display: block; width: 47.6px; height: 47.6px"></span></span>
+</div>
+<div style="position: absolute; z-index: 2; left: 24px; right: 24px; top: 126px; display: flex; flex-direction: column; align-items: stretch; ">
+<h1 style="margin: 0; font-size: 40px; line-height: 1.05; font-weight: 600; letter-spacing: -0.045em; text-align: left; "><span style="display: block; white-space: nowrap">When should</span><span style="display: block; white-space: nowrap">we check in?</span></h1><div style="position: relative; display: flex; justify-content: center; gap: 6px; margin-top: 16px; perspective: 700px; -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent)"><div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 86px; height: 44px; border-radius: 16px; background: #eaf1fd"></div><div ref="{{ hRef }}" onScroll="{{ hScroll }}" tabindex="0" aria-label="Hour" style="position: relative; width: 84px; height: 216px; overflow-y: scroll; scroll-snap-type: y mandatory; box-sizing: border-box; padding: 86px 0; text-align: center"><sc-for list="{{ hList }}" as="x" hint-placeholder-count="5"><div style="height: 44px; line-height: 44px; scroll-snap-align: center; font-size: 27px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{ x }}</div></sc-for></div><div ref="{{ mRef }}" onScroll="{{ mScroll }}" tabindex="0" aria-label="Minute" style="position: relative; width: 84px; height: 216px; overflow-y: scroll; scroll-snap-type: y mandatory; box-sizing: border-box; padding: 86px 0; text-align: center"><sc-for list="{{ mList }}" as="x" hint-placeholder-count="5"><div style="height: 44px; line-height: 44px; scroll-snap-align: center; font-size: 27px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{ x }}</div></sc-for></div><div ref="{{ aRef }}" onScroll="{{ aScroll }}" tabindex="0" aria-label="Morning or evening" style="position: relative; width: 84px; height: 216px; overflow-y: scroll; scroll-snap-type: y mandatory; box-sizing: border-box; padding: 86px 0; text-align: center"><sc-for list="{{ aList }}" as="x" hint-placeholder-count="5"><div style="height: 44px; line-height: 44px; scroll-snap-align: center; font-size: 27px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{ x }}</div></sc-for></div></div><div style="display: flex; gap: 10px; margin-top: 18px"><button type="button" onClick="{{ all }}" aria-pressed="{{ allOn }}" style="flex: 1 1 0; height: 46px; padding: 0; border: 0; border-radius: 999px; font-size: 17px; font-weight: 500; background: {{ allBg }}; color: {{ allC }}">Every day</button><button type="button" onClick="{{ end }}" aria-pressed="{{ endOn }}" style="flex: 1 1 0; height: 46px; padding: 0; border: 0; border-radius: 999px; font-size: 17px; font-weight: 500; background: {{ endBg }}; color: {{ endC }}">Weekends</button></div><div role="group" aria-label="Days" style="display: flex; justify-content: space-between; margin-top: 16px"><sc-for list="{{ days }}" as="d" hint-placeholder-count="7"><button type="button" onClick="{{ d.flip }}" aria-pressed="{{ d.on }}" aria-label="{{ d.name }}" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; font-size: 17px; font-weight: 600; background: {{ d.bg }}; color: {{ d.c }}">{{ d.n }}</button></sc-for></div><p aria-live="polite" style="margin: 20px 0 0; text-align: center; font-size: 18px; font-weight: 600; letter-spacing: -0.015em">{{ sum }}</p><p style="margin: 5px 0 0; font-size: 16px; line-height: 1.45; text-wrap: balance; color: #56607a; text-align: center">Miss a day? You can log the whole week at once.</p>
+</div>
+<div style="position: absolute; z-index: 3; left: 24px; right: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 14px">
+<a class="gl gb" href="FirstWeek.dc.html" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 58px; padding: 0 28px; border-radius: 999px; font-size: 18px; font-weight: 500; white-space: nowrap; color: #ffffff; background: linear-gradient(#2a74ff, #0b57f6 45%, #0a50ec 62%, #4d99ff); box-shadow: inset 0 0 0 1px #0a37b4, 0 1px 2px rgba(10,28,72,.22), 0 5px 12px rgba(10,28,72,.13)">Turn on reminders</a><a href="FirstWeek.dc.html" style="display: flex; align-items: center; justify-content: center; height: 44px; font-size: 17px; color: #0a4fe0">Skip</a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":414,"height":868}}'>
+class Component extends DCLogic {
+state = { h: 9, m: 0, a: 1, d: [1, 1, 1, 1, 1, 1, 1] };
+H = Array.from({ length: 84 }, (_, i) => String(i % 12 + 1));
+M = Array.from({ length: 84 }, (_, i) => String(i % 12 * 5).padStart(2, '0'));
+turn = (el) => { const at = el.scrollTop / 44, k = el.querySelectorAll('div'); k.forEach((x, i) => { const g = i - at, a = Math.abs(g); if (a < 4) { x.style.transform = 'rotateX(' + (-g * 22).toFixed(1) + 'deg) scale(' + (1 - a * 0.05).toFixed(3) + ')'; x.style.color = a < 0.5 ? '#141b2b' : '#7a859d'; } }); return Math.max(0, Math.min(k.length - 1, Math.round(at))); };
+start = (i) => (el) => { if (el && !el.dataset.set) { el.dataset.set = 1; el.scrollTop = i * 44; this.turn(el); } };
+hRef = this.start(44); mRef = this.start(36); aRef = this.start(1);
+renderVals() {
+const s = this.state, N = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], c = s.d.reduce((x, y) => x + y, 0), end = s.d.join('') === '0000011';
+const on = N.filter((_, i) => s.d[i]).map((x) => x.slice(0, 3)), time = s.h + ':' + String(s.m).padStart(2, '0') + (s.a ? ' PM' : ' AM');
+const look = (k, v) => ({ [k + 'On']: v, [k + 'Bg']: v ? '#0a5cff' : '#eaf1fd', [k + 'C']: v ? '#ffffff' : '#141b2b' });
+return {
+hRef: this.hRef, mRef: this.mRef, aRef: this.aRef, hList: this.H, mList: this.M, aList: ['AM', 'PM'],
+hScroll: (e) => { const v = this.turn(e.currentTarget) % 12 + 1; if (v !== s.h) this.setState({ h: v }); },
+mScroll: (e) => { const v = this.turn(e.currentTarget) % 12 * 5; if (v !== s.m) this.setState({ m: v }); },
+aScroll: (e) => { const v = this.turn(e.currentTarget); if (v !== s.a) this.setState({ a: v }); },
+...look('all', c === 7), ...look('end', end), all: () => this.setState({ d: [1, 1, 1, 1, 1, 1, 1] }), end: () => this.setState({ d: [0, 0, 0, 0, 0, 1, 1] }),
+days: N.map((name, i) => ({ name, n: name[0], on: !!s.d[i], bg: s.d[i] ? '#0a5cff' : '#eaf1fd', c: s.d[i] ? '#ffffff' : '#141b2b', flip: () => this.setState({ d: s.d.map((x, j) => j === i ? 1 - x : x) }) })),
+sum: !c ? 'No reminders' : (c === 7 ? 'Every day' : end ? 'Weekends' : c > 4 ? c + ' days a week' : on.length === 1 ? on[0] : on.slice(0, -1).join(', ') + ' and ' + on[on.length - 1]) + ' at ' + time,
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Instead</title>
+<meta name="claude:search" content="Instead is a working demo of a phone app for drinking less. You set a weekly drink limit, check in once a day, and fill a glossy blue water orb with seven drops. A full week shows liters of clean water given. White and blue, rounded, with moving water. A habit tracker with a check-in, craving timer, progress and plans.">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600&display=swap">
+<link rel="stylesheet" href="motion.css">
+<style>
+:root,:root[data-theme]{color-scheme:only light!important}input,textarea{color-scheme:only light}
+textarea{background:#fffcf5!important;color:#141b2b!important;-webkit-text-fill-color:#141b2b;caret-color:#0a5cff;outline:none!important;transition:border-color .2s}textarea::placeholder{color:#6f7a92;-webkit-text-fill-color:#6f7a92}textarea:focus{border-color:#0a5cff!important}
+*{-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:#fff;color:#141b2b;font-family:-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;letter-spacing:-.01em}
+button{font:inherit;letter-spacing:inherit;cursor:pointer}
+a,button{color:#0a4fe0;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .2s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+a:active,button:active{transform:scale(.97)}
+:focus{outline:none}.keys :focus-visible{outline:3px solid #0a5cff;outline-offset:3px}
+div{scrollbar-width:none}div::-webkit-scrollbar{display:none}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+textarea{user-select:text;-webkit-user-select:text}
+#phone{position:absolute;left:0;top:0;width:390px;transform-origin:0 0}
+#glass{position:absolute;inset:0}
+.screen{position:absolute;inset:0;outline:none}
+.in{animation:in .42s cubic-bezier(.2,.75,.2,1) both}
+.out{animation:out .18s ease-in both;pointer-events:none}
+@keyframes in{from{opacity:0;transform:translateX(var(--d,0))}to{opacity:1;transform:none}}
+@keyframes out{to{opacity:0;transform:translateX(calc(var(--d,0px) * -.5))}}
+#sea{position:absolute;left:0;right:0;top:0;height:980px;transition:transform 1s cubic-bezier(.3,.75,.2,1);pointer-events:none}
+#sea:not(.live){background:linear-gradient(transparent 300px,#0a52f0 301px)}#sea img{position:absolute;left:-2px;top:0;width:calc(100% + 4px);height:382px}#sea.live img{display:none}#sea.full:not(.live){background:linear-gradient(#2b86fb 100px,#0a4ff0 480px)}#sea.full img{display:none}
+.real{position:absolute;left:0;width:100%;display:block}
+#bar{position:absolute;z-index:8;left:0;top:0;width:390px;box-sizing:border-box;padding:17px 34px 0 42px;display:flex;justify-content:space-between;font-size:16px;font-weight:600;transition:color .3s;pointer-events:none}
+#island{position:absolute;z-index:8;left:137px;top:12px;width:116px;height:33px;border-radius:20px;background:#0d1322}
+#tabs{position:absolute;z-index:6;left:50%;bottom:26px;display:flex;padding:5px;border-radius:999px;font-size:17px;font-weight:500;transform:translateX(-50%);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility .45s;background:linear-gradient(180deg,rgba(226,238,255,.50),rgba(188,213,255,.40));-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.95),inset 1.5px 0 1px rgba(255,255,255,.6),inset -1.5px 0 1px rgba(255,255,255,.6),inset 0 -1.5px 1px rgba(255,255,255,.85),inset 0 -8px 14px rgba(64,132,255,.14),0 0 0 1px rgba(44,108,228,.17),0 14px 32px rgba(24,78,200,.20),0 3px 8px rgba(24,78,200,.08)}
+#tabs.off{transform:translate(-50%,90px);opacity:0;visibility:hidden}
+#tabs button{position:relative;height:48px;padding:0 24px;border:0;border-radius:999px;background:none;color:#0b2a6b;transition:color .25s}
+#tabs button[aria-current=page]{color:#0a4fe0;font-weight:600}
+#drop{position:absolute;top:5px;height:48px;border-radius:999px;background:linear-gradient(180deg,#fff,rgba(255,255,255,.86));box-shadow:inset 0 1px 1px #fff,inset 0 -5px 9px rgba(70,135,255,.12),0 0 0 .5px rgba(44,108,228,.14),0 4px 12px rgba(24,78,200,.18);transition:left .45s cubic-bezier(.25,1.15,.4,1),width .45s cubic-bezier(.25,1.15,.4,1)}
+#shade{position:absolute;z-index:9;inset:0 -400px;background:rgba(8,24,72,.38);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#sheet{position:absolute;z-index:10;left:10px;right:10px;bottom:10px;box-sizing:border-box;padding:30px 24px 14px;border-radius:42px;background:#fff;transform:translateY(110%);visibility:hidden;transition:transform .42s cubic-bezier(.2,.8,.2,1),visibility .42s}
+.open #shade{opacity:1;visibility:visible}.open #sheet{transform:none;visibility:visible}
+#sheet h2{margin:0;font-size:28px;font-weight:600;letter-spacing:-.04em}#sheet p{margin:8px 0 14px;font-size:16px;line-height:1.4;color:#56607a}
+#sheet button{display:block;width:100%;min-height:54px;padding:0;border:0;border-top:1px solid rgba(16,48,120,.13);background:none;text-align:left;font-size:18px;color:#141b2b}
+#sheet .shut{text-align:center;color:#0a4fe0;font-weight:500}
+#toast{position:absolute;z-index:11;left:50%;bottom:104px;box-sizing:border-box;width:max-content;max-width:350px;padding:13px 22px;border-radius:999px;background:#0d1322;color:#fff;font-size:16px;font-weight:500;text-align:center;opacity:0;transform:translate(-50%,16px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.framed body{background:linear-gradient(#ffffff,#cfe1ff)}
+.framed #phone{background:#0d1322;border-radius:62px;box-shadow:0 30px 70px rgba(16,56,150,.28)}
+.framed #glass{inset:12px;border-radius:50px;overflow:hidden;background:#fff}
+.full #bar,.full #island{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="safe" style="position:absolute;visibility:hidden;padding-top:env(safe-area-inset-top)"></div>
+<div id="phone"><div id="glass">
+<div id="sea" aria-hidden="true"><img src="img/sea.jpg" alt=""></div>
+<main id="stage"></main>
+<div id="bar"><span id="clock">9:41</span><svg aria-hidden="true" width="27" height="13" style="margin-top:4px"><rect x=".5" y=".5" width="22" height="12" rx="4" fill="none" stroke="currentColor" opacity=".5"></rect><rect x="2" y="2" width="19" height="9" rx="2.5" fill="currentColor"></rect><rect x="24" y="4.5" width="2" height="4" rx="1" fill="currentColor" opacity=".5"></rect></svg></div>
+<div id="island"></div>
+<nav id="tabs" class="off" aria-label="Main"><span id="drop"></span><button type="button" data-tab="Today">Today</button><button type="button" data-tab="Progress">Progress</button><button type="button" data-tab="You">You</button></nav>
+<div id="shade"></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="st"><h2 id="st">Skip ahead</h2><p>So you can see the whole app without waiting. This is a demo: no real sign-in, payments or donations.</p><div id="skips"></div><button type="button" class="shut">Close</button></div>
+<div id="toast" role="status"></div>
+</div></div>
+<script src="react.js"></script>
+<script src="react-dom.js"></script>
+<script src="screens.js"></script>
+<script src="native.js"></script>
+<script src="view.js"></script>
+<script src="orb.js"></script>
+<script src="sea.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "appId": "com.ansu.instead",
+  "appName": "Instead",
+  "webDir": "../app",
+  "backgroundColor": "#ffffff",
+  "ios": { "contentInset": "never", "scrollEnabled": false, "allowsLinkPreview": false },
+  "plugins": { "SplashScreen": { "launchShowDuration": 0 }, "LocalNotifications": { "presentationOptions": ["banner", "sound"] } }
+}
